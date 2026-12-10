@@ -214,6 +214,8 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 **12/09 用意:「my new year's plan has 14 habits.」**(手描き・印刷風、12.5秒、`tools/video/anim/three-riso.html`)。14項目のリストを3つ(water / walk 10 min / read 1 page)まで消す → 夜22:00に「Read 1 page / One page counts. Then sleep.」→「3 habits. 66 days. starting january 1.」。ルーティンは3件まで、を話にした。説明文 `14 habits was the problem. #newyearsresolution #habits #habittracker #iosapp`。12/09 夜に Claude がその場で投稿した(曲は無制限の「Quick Slice」)
 
+**12/10 時点:** 「day 12」(12/08)視聴47・いいね1。「14 habits」(12/09)視聴41・いいね2・コメント1。新年の話にしても約40で同じ。次の「i missed one day.」(`tools/video/anim/missed-riso.html`、デスクトップの `katsu-tiktok-missed.mp4`)は 12/12 ごろに出す
+
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
 
 **実写のフリー素材は見送り(2026-11-24、本人判断):** Pexels の素材で ep. 2 を実写にする案は、チープに見えるおそれがあるのでやめた(ほかの広告でも同じカットが使われやすい)。絵のアニメ(KATSU だけの絵柄)で続ける
