@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * TikTok「the only notification i don't swipe away.」(スマホの画面ふう、10.5秒)。?t=秒 の1コマを描く。
+ * アニメの広告っぽさをやめて、本物のスマホの画面に見せる試し(2026-12-11)。
+ * 1場面目のロック画面は描いたもの(シミュレーターでは通知の許可が押せず、ホーム画面にほかのアプリが映るため)。
+ * 2場面目は本物の KATSU の画面(real-today.png。撮影用の状態 progress・英語でシミュレーターから撮った)。
+ * 通知の言葉は、その撮影用の状態に入っている言葉と同じにする。1コマ目にアプリの名前を大きく出さない。
+ */
+const W = 1080, H = 1920, T = +(new URLSearchParams(location.search).get('t') || 0);
+const ctx = document.getElementById('c').getContext('2d');
+const SF = '-apple-system, "SF Pro Display", "Helvetica Neue", sans-serif';
+const seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+const ease = (k) => 1 - Math.pow(1 - k, 3);
+const SC = { lock: [0, 3.6], app: [3.6, 7.6], end: [7.6, 10.5] };
+const inS = (k) => T >= SC[k][0] && T < SC[k][1];
+const shot = new Image(); shot.src = 'real-today.png';
+const icon = new Image(); icon.src = 'icon.png';
+
+function wallpaper() {
+  const g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#0B1E4A'); g.addColorStop(.55, '#123B7A'); g.addColorStop(1, '#0E5A5A');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // 大きな弧(iOS の壁紙ふう)
+  ctx.save(); ctx.globalAlpha = .35; const r = ctx.createRadialGradient(W * 1.1, H * .25, 100, W * 1.1, H * .25, 900); r.addColorStop(0, '#5F8BFF'); r.addColorStop(1, 'rgba(95,139,255,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  const r2 = ctx.createRadialGradient(-W * .2, H * .85, 100, -W * .2, H * .85, 1000); r2.addColorStop(0, '#1FC7A6'); r2.addColorStop(1, 'rgba(31,199,166,0)'); ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function statusBar(col) {
+  ctx.fillStyle = col; ctx.font = `600 44px ${SF}`; ctx.textAlign = 'left';
+  // 島
+  ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(W / 2 - 170, 30, 340, 100, 50); ctx.fill();
+  ctx.fillStyle = col;
+  // 電波・Wi-Fi・電池(簡略)
+  for (let i = 0; i < 4; i++) ctx.fillRect(800 + i * 16, 96 - i * 9, 10, 14 + i * 9);
+  ctx.beginPath(); ctx.arc(900, 104, 30, Math.PI * 1.25, Math.PI * 1.75); ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.stroke();
+  ctx.beginPath(); ctx.arc(900, 104, 16, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke();
+  ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(950, 70, 78, 38, 11); ctx.stroke(); ctx.fillRect(956, 76, 62, 26); ctx.fillRect(1031, 82, 5, 14);
+}
+function lockScreen(k) {
+  wallpaper(); statusBar('#fff');
+  ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `600 50px ${SF}`; ctx.fillText('Friday, December 11', W / 2, 330);
+  ctx.fillStyle = '#fff'; ctx.font = `700 300px ${SF}`; ctx.fillText('6:30', W / 2, 610);
+  ctx.textAlign = 'left';
+  // 通知(上から滑り込む)
+  if (k > 0) {
+    const e = ease(k), y = 1040 + (1 - e) * 160; ctx.save(); ctx.globalAlpha = e;
+    ctx.fillStyle = 'rgba(245,245,250,.82)'; ctx.beginPath(); ctx.roundRect(48, y, W - 96, 250, 52); ctx.fill();
+    ctx.fillStyle = '#2B2A28'; ctx.beginPath(); ctx.roundRect(84, y + 38, 108, 108, 26); ctx.fill(); if (icon.complete && icon.naturalWidth) ctx.drawImage(icon, 92, y + 46, 92, 92);
+    ctx.fillStyle = '#111'; ctx.font = `700 44px ${SF}`; ctx.fillText('Go for a run', 220, y + 82);
+    ctx.fillStyle = '#6b6b70'; ctx.font = `500 36px ${SF}`; ctx.textAlign = 'right'; ctx.fillText('now', W - 90, y + 80); ctx.textAlign = 'left';
+    ctx.fillStyle = '#111'; ctx.font = `500 41px ${SF}`; ctx.fillText('You decided to do this.', 220, y + 140); ctx.fillText('Nobody else did.', 220, y + 194);
+    ctx.restore();
+  }
+  // 下のボタン(ライトとカメラ)
+  [[150, 1700], [930, 1700]].forEach(([x, y]) => { ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(x, y, 62, 0, Math.PI * 2); ctx.fill(); });
+}
+/* 字幕(TikTok でよくある、白地に黒い太字の帯) */
+function caption(lines, y, k) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `800 64px ${SF}`; ctx.textAlign = 'center';
+  lines.forEach((ln, i) => { const w = ctx.measureText(ln).width, yy = y + i * 92; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 26, yy - 66, w + 52, 88, 18); ctx.fill(); ctx.fillStyle = '#111'; ctx.fillText(ln, W / 2, yy); });
+  ctx.restore(); ctx.textAlign = 'left';
+}
+/* 本物のアプリの画面。z: 寄り具合、cy: 画面のどこを中心にするか(0〜1) */
+function app(z, cy) {
+  ctx.fillStyle = '#2B2A28'; ctx.fillRect(0, 0, W, H);
+  if (!(shot.complete && shot.naturalWidth)) return;
+  const s = (W / shot.naturalWidth) * z, h = shot.naturalHeight * s, w = shot.naturalWidth * s;
+  const y = Math.min(0, Math.max(H - h, H / 2 - h * cy)), x = (W - w) / 2;
+  ctx.drawImage(shot, x, y, w, h);
+}
+
+function draw() {
+  if (inS('lock')) {
+    lockScreen(seg(.5, 1.0));
+    caption(['the only notification', "i don't swipe away."], 800, 1); // 0秒目から出す
+  }
+  if (inS('app')) {
+    app(1.0, 0);
+    // 見せたいところだけ明るくする(1: Day 23 / 66、2: 6:30 Go for a run のチェック)。間の「通知が切れています」の欄は暗くして字幕を重ねる
+    const sh = shot.naturalHeight * (W / shot.naturalWidth), pick = T < SC.app[0] + 2.0 ? [.205, .33] : [.625, .69];
+    const y0 = pick[0] * sh, y1 = pick[1] * sh, k = seg(SC.app[0] + .2, SC.app[0] + .5);
+    ctx.fillStyle = `rgba(0,0,0,${.62 * k})`; ctx.fillRect(0, 0, W, y0); ctx.fillRect(0, y1, W, H - y1);
+    ctx.strokeStyle = `rgba(232,121,76,${k})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(18, y0 - 6, W - 36, y1 - y0 + 12, 24); ctx.stroke();
+    caption(T < SC.app[0] + 2.0 ? ['day 23.'] : ['because i wrote it.'], 1040, seg(SC.app[0] + .3, SC.app[0] + .6));
+  }
+  if (inS('end')) {
+    app(1.0, 0); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, 0, W, H);
+    caption(['66 days.'], 640, seg(SC.end[0], SC.end[0] + .3));
+    caption(['starting january 1.'], 760, seg(SC.end[0] + .5, SC.end[0] + .8));
+    const k = seg(SC.end[0] + 1.1, SC.end[0] + 1.4); if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.font = `700 54px ${SF}`; ctx.textAlign = 'center'; const str = 'search “KATSU habit”', w = ctx.measureText(str).width; ctx.fillStyle = '#E8794C'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 40, 1100, w + 80, 110, 55); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(str, W / 2, 1174); ctx.restore(); }
+  }
+}
+let n = 0; const go = () => { if (++n < 2) return; draw(); document.title = 'done'; };
+[shot, icon].forEach((im) => { if (im.complete) go(); else { im.onload = go; im.onerror = go; } });
+</script>
+</body></html>

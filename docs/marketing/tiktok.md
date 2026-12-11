@@ -200,6 +200,26 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 **途中経過(2026-11-27):** 手描き・印刷風(11/25)は視聴15・いいね3(20%)・平均7.6秒/12秒・最後まで17%。ドット絵(11/26)は視聴17・いいね6(35%)・平均13.0秒(見返しあり)・最後まで25%。**反応の質はドット絵が上**(人数が少ないので傾向まで)。**どちらも届いた人が ep. 2(140)の1割ほど。**予約で出した ep. 3 も22。考えられるのは ①予約投稿は最初に勧められにくい ②同じ話を絵柄だけ変えて毎日出しているので「似た投稿」と見られている。テストのあと、勝った絵柄の新しい話を**予約せずにその場で出して**確かめる
 
+**A/B の結果(2026-12-05 時点):** 手描き・印刷風 15・いいね3 / ドット絵 24・7 / フラット 5・7 / 切り絵 20・1 / マンガ 11・4。**5本とも届いた人が5〜24人で、絵柄の勝ち負けは決められない。**予約で出したもの(ep. 3 と A/B の5本)は全部20人前後、その場で出したもの(ep. 1・ep. 2・good day)は90〜170人。ep. 2 はその後も伸びて169・いいね40
+
+**新しい話をその場で出した(2026-12-05 13時台):** 「POV: my habit app told me to delete it.」(手描き・印刷風、`tools/video/anim/grad-riso.html`、14秒、曲「Happy and Joyful」)。説明文 `day 66. it actually said this.`。予約しない・ep. 2 と違う話なので、届く数が戻れば「予約が原因」と分かる。内容のチェックが10分たっても終わらず、確認中のまま投稿した
+
+**結果(12/06、1日後):** 視聴38・いいね4・平均9.7秒/14秒・**最後まで29%(これまでで一番)**・フォロー0。予約の A/B(5〜24)よりは届いたが、ep. 2(1日で約120、のち173)には戻らない。**予約だけが原因ではなさそう。**11/24 から似た投稿を毎日続けたので、新しい投稿の勧められ方がまだ戻っていない可能性。次は、新しい話を手描き・印刷風で、その場で、2〜3日おきに出す。同じ話の繰り返しはしない
+
+**12/06 その場で投稿:「POV: past me texted me at 6:31 am.」**(手描き・印刷風、12.5秒、`tools/video/anim/note-riso.html`)。自分で書いた言葉が自分で決めた時刻に届く、という芯を見せる話。説明文 `i wrote this to myself last night. #habits #habittracker #morningroutine #iosapp`、曲は無制限の「Sunrise」。前の動画から1日しか空けていないので、2本の届き方を比べるときは注意
+
+**結果(12/08):** 「day 66」(12/05)は 2〜3日で視聴40(1日目38からほぼ伸びず)。「past me texted me」(12/06)は2日で視聴43・いいね1・平均7.9秒/12.5秒・最後まで22%・フォロー0。**どちらも40前後で止まった。**話や絵を変えても届く数が同じなので、いまの上限は中身よりアカウント側(フォロワーが少なく、最初に見せてもらえる人数が40前後)と見る。ep. 2 の173は例外だった可能性が高い
+
+**12/08 その場で投稿:「my resolutions usually end on day 12.」**(手描き・印刷風、13秒、`tools/video/anim/day12-riso.html`)。新年の抱負が12日目で止まりかけた日に、自分の言葉(「Walk 10 minutes / Not the whole plan. Shoes, door, 10 min.」)が届いて歩きに出る → day 13 →「66 days, starting january 1.」。年始の App 内イベントと新年のカスタムページにつなげる話。説明文 `day 12 is where mine usually end. #newyearsresolution #habits #habittracker #iosapp`、曲は無制限の「Future」。内容のチェックが確認中のまま投稿した
+
+**12/09 用意:「my new year's plan has 14 habits.」**(手描き・印刷風、12.5秒、`tools/video/anim/three-riso.html`)。14項目のリストを3つ(water / walk 10 min / read 1 page)まで消す → 夜22:00に「Read 1 page / One page counts. Then sleep.」→「3 habits. 66 days. starting january 1.」。ルーティンは3件まで、を話にした。説明文 `14 habits was the problem. #newyearsresolution #habits #habittracker #iosapp`。12/09 夜に Claude がその場で投稿した(曲は無制限の「Quick Slice」)
+
+**12/10 時点:** 「day 12」(12/08)視聴47・いいね1。「14 habits」(12/09)視聴41・いいね2・コメント1。新年の話にしても約40で同じ。次の「i missed one day.」(`tools/video/anim/missed-riso.html`、デスクトップの `katsu-tiktok-missed.mp4`)は 12/12 ごろに出す
+
+**12/11 その場で投稿:「my habit app won't text me.」**(手描き・印刷風、12.5秒、`tools/video/anim/words-riso.html`)。言葉が0件なら通知を送らない、を話にした。「14 habits」は最初の1秒で離れられたので、**0秒目から大きな字で出来事を言い切る**作りにした(字をポップさせない)。説明文 `it only says what i wrote. #newyearsresolution #habits #habittracker #iosapp`、曲は無制限の「Keys to the City」。見どころは平均の視聴時間と最後まで見た割合が「14 habits」(5.9秒・14%)より上がるか
+
+**12/11 用意:スマホの画面ふう「the only notification i don't swipe away.」**(10.5秒、`tools/video/anim/real-lock.html`)。本人の「スクロールしていて止まらない。一瞬で面白くなさそうと思う」を受けて、アニメの広告っぽさをやめる試し。ロック画面は描いたもの(シミュレーターでは通知の許可が押せず、ホーム画面にほかのアプリが映る)、アプリの画面は本物(撮影用の状態 progress・英語・状態バー 6:31)。字幕は TikTok でよく見る白い帯。デスクトップの `katsu-tiktok-lock.mp4`。→ **12/11 夜に、本人の判断で同じ日に投稿した**(字幕を TikTok の下の表示と重ならない位置に上げた版)。説明文 `day 23 and i still read every one of these. #newyearsresolution #habits #habittracker #iosapp`、曲は本人が「無制限」から選んだ「Imminent Work」(DJ BAI)。AI 生成のラベルは付けない(生成 AI の画像・映像は使っておらず、実在しない人や出来事を見せていないため。本人と確認)。同じ日のアニメ(won't text me)と比べる
+
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
 
 **実写のフリー素材は見送り(2026-11-24、本人判断):** Pexels の素材で ep. 2 を実写にする案は、チープに見えるおそれがあるのでやめた(ほかの広告でも同じカットが使われやすい)。絵のアニメ(KATSU だけの絵柄)で続ける
