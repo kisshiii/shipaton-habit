@@ -233,6 +233,8 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 届いた数は同じ日の2本目で少ない。ただ、見られ方はスマホの画面ふうがはっきり上(最初の1秒で離れない、最後まで見る人が倍近く、総再生時間が3倍)。**次もスマホの画面ふうで作り、1日1本に戻して届く数を比べる**
 
+**12/13 その場で投稿:スマホの画面ふう2本目「i skipped a day. this is what my app said.」**(10.5秒、`tools/video/anim/real-rest.html`)。休んだ次の朝(水曜 12/9)も、責める通知ではなく自分の言葉が届くだけ → 本物の画面で「Rest days 1 of 2」「Day 23 / 66」を照らす。アニメ版「i missed one day.」(`missed-riso.html`)の代わり。説明文 `missed a day. it didn't end anything. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Digital Horizon」(Blinking Frog Blast。本人の希望でアップテンポ)。AI 生成のラベルは付けない。前の投稿から2日空けた
+
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
 
 **実写のフリー素材は見送り(2026-11-24、本人判断):** Pexels の素材で ep. 2 を実写にする案は、チープに見えるおそれがあるのでやめた(ほかの広告でも同じカットが使われやすい)。絵のアニメ(KATSU だけの絵柄)で続ける
