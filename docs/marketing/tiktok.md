@@ -235,6 +235,8 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 **12/13 その場で投稿:スマホの画面ふう2本目「i skipped a day. this is what my app said.」**(10.5秒、`tools/video/anim/real-rest.html`)。休んだ次の朝(水曜 12/9)も、責める通知ではなく自分の言葉が届くだけ → 本物の画面で「Rest days 1 of 2」「Day 23 / 66」を照らす。アニメ版「i missed one day.」(`missed-riso.html`)の代わり。説明文 `missed a day. it didn't end anything. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Digital Horizon」(Blinking Frog Blast。本人の希望でアップテンポ)。AI 生成のラベルは付けない。前の投稿から2日空けた
 
+→ **12/14 の数字(投稿から約1日):初めて天井を超えた。**視聴 137(今までは 40〜50)、いいね 8(5.8%)、コメント 1、最後まで見た 35.6%(今までで最高)、平均 9.6秒、多くが離れたのは 0:06、おすすめから 99.6%、フォロー 0。スマホの画面ふう・1日1本・アップテンポの曲・「休んでも終わらない」の話
+
 **12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
