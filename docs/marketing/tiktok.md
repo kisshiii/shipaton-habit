@@ -238,6 +238,7 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 → **12/14 の数字(投稿から約1日):初めて天井を超えた。**視聴 137(今までは 40〜50)、いいね 8(5.8%)、コメント 1、最後まで見た 35.6%(今までで最高)、平均 9.6秒、多くが離れたのは 0:06、おすすめから 99.6%、フォロー 0。スマホの画面ふう・1日1本・アップテンポの曲・「休んでも終わらない」の話
 
 **12/14 用意(12/17 ごろ投稿):スマホの画面ふう4本目「last year i tried 14 new habits.」**(10.5秒、`tools/video/anim/real-three.html`)。メモアプリふうの14個の抱負(描いたもの、白地なので字幕は黒い帯)→「lasted 9 days.」→ 本物の Routines の画面(`real-routines.png`、`app:///routines`)で「3 / 3」と「Three is the limit」を照らす。デスクトップの `katsu-tiktok-three.mp4`。説明文の案 `3 is enough. 14 was a wish list. #newyearsresolution #habits #habittracker #iosapp`
+→ **本人の判断で 12/14 に前倒しして投稿した**(「i skipped a day.」が広がっている途中で、取り合いになるかもしれないのは承知のうえ)。曲は「無制限」の「Far-flung Gossip」(DJ BAI、アップテンポ)。内容チェック中だったので「今すぐ投稿」で出した。AI 生成のラベルは付けない
 
 **12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
