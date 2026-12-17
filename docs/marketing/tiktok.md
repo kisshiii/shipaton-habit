@@ -244,6 +244,8 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 **12/17 その場で投稿:write my own reminder**(`real-words.html`)。説明文 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Tailgate Riff」(Johnny Pipes、アップテンポ)。AI 生成のラベルは付けない。前の投稿から3日空けた
 
+**12/17 用意(12/19〜20 ごろ投稿):スマホの画面ふう6本目「my habit app said i can delete it now.」**(10.5秒、`tools/video/anim/real-grad.html`)。本物の卒業画面だけ(`real-grad.png`、撮影用の状態 graduation)。「66 days. All done.」→「You can stop here or keep going… Delete it whenever you like.」を照らす。i skipped a day. と同じ「意外な告白」で始める。デスクトップの `katsu-tiktok-grad.mp4`。注意:この動画の「私」は卒業済み(10/12〜12/16)で、前の動画の「day 23」と細かくは合わない
+
 **12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
