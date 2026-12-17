@@ -240,6 +240,10 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 **12/14 用意(12/17 ごろ投稿):スマホの画面ふう4本目「last year i tried 14 new habits.」**(10.5秒、`tools/video/anim/real-three.html`)。メモアプリふうの14個の抱負(描いたもの、白地なので字幕は黒い帯)→「lasted 9 days.」→ 本物の Routines の画面(`real-routines.png`、`app:///routines`)で「3 / 3」と「Three is the limit」を照らす。デスクトップの `katsu-tiktok-three.mp4`。説明文の案 `3 is enough. 14 was a wish list. #newyearsresolution #habits #habittracker #iosapp`
 → **本人の判断で 12/14 に前倒しして投稿した**(「i skipped a day.」が広がっている途中で、取り合いになるかもしれないのは承知のうえ)。曲は「無制限」の「Far-flung Gossip」(DJ BAI、アップテンポ)。内容チェック中だったので「今すぐ投稿」で出した。AI 生成のラベルは付けない
 
+**12/17 の数字**:14 habits(12/14 20:05)は視聴 28・いいね 3(10.7%)・最後まで見た 30.4%・平均 17.6秒・フォロー 0。見た人の反応は良いが広がらなかった(前日の i skipped a day. がまだ伸びている最中に出したのが効いたかもしれない)。i skipped a day. は視聴 170・いいね 8・コメント 1(Teddy Baba さん「世界観最高です!」、本人の指示で「ありがとうございます!」と返信。Studio のコメント一覧には出ず、動画のページにだけ出ていた)
+
+**12/17 その場で投稿:write my own reminder**(`real-words.html`)。説明文 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Tailgate Riff」(Johnny Pipes、アップテンポ)。AI 生成のラベルは付けない。前の投稿から3日空けた
+
 **12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
