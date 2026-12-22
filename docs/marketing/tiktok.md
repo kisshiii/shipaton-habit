@@ -101,7 +101,7 @@
 |---|---|---|
 | 日記の形「i've never kept a habit past 2 weeks.」(11秒。Day 1 → 7 → 22 で1回休み → 33 → 50 → 66) | `real-diary.html` | 完成。`~/Desktop/katsu-tiktok-diary.mp4`。本人の確認はまだ。⚠ 字幕は「day 22」だが、画面には「Day 23 / 66」と「Notifications are off」が見えている |
 | 前と今の比べ「i used to start 14 habits at once.」(10秒。上がメモの14個、下が本物の Routines の 3 / 3) | `real-split.html` | 完成。`~/Desktop/katsu-tiktok-split.mp4`。本人の確認はまだ |
-| 文字だけの告白「every january i write a list.」(11秒。黒地に白い字、最後だけ本物の画面) | `real-text.html` | @@TEXT@@ |
+| 文字だけの告白「every january i write a list.」(11秒。黒地に白い字、最後だけ本物の画面) | `real-text.html` | 完成。`~/Desktop/katsu-tiktok-text.mp4`。本人の確認はまだ |
 | 日本語の動画 | なし | まだ作っていない。英語のアカウントで出すか、分けるかが決まっていない |
 | 「i missed one day.」のアニメ | `missed-riso.html` | 完成しているが使わない(12/13 の画面ふうに作り直した) |
 
