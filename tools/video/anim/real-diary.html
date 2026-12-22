@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * TikTok「i've never kept a habit past 2 weeks.」日記の形(11秒)。?t=秒 の1コマを描く。2026-12-22 作成。
+ * 本物の画面だけを日ごとに切り替える:Day 1 → 7 → 22(1回休んだ。real-today.png の「Rest days 1 of 2」)→ 33 → 50 → 66(卒業)。
+ * 画面はシミュレーターで撮った(撮影用の状態 milestone-1/7/33/50・progress・graduation、英語)。
+ */
+const W = 1080, H = 1920, T = +(new URLSearchParams(location.search).get('t') || 0);
+const ctx = document.getElementById('c').getContext('2d');
+const SF = '-apple-system, "SF Pro Display", "Helvetica Neue", sans-serif';
+const seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+const img = (src) => { const i = new Image(); i.src = src; return i; };
+const IM = { d1: img('real-day1.png'), d7: img('real-day7.png'), d22: img('real-today.png'), d33: img('real-day33.png'), d50: img('real-day50.png'), d66: img('real-grad.png') };
+// [開始, 終了, 画像, 字幕, 照らす範囲(画像の高さに対する割合)]
+const SCENES = [
+  [0, 2.0, 'd1', ['day 1.'], null],
+  [2.0, 3.3, 'd7', ['day 7.'], null],
+  [3.3, 5.6, 'd22', ['day 22: skipped one.', "didn't start over."], [.233, .266]],
+  [5.6, 6.8, 'd33', ['day 33.'], null],
+  [6.8, 8.0, 'd50', ['day 50.'], null],
+  [8.0, 9.4, 'd66', ['day 66.'], [.152, .208]],
+];
+const END = 9.4;
+
+function shot(im) {
+  ctx.fillStyle = '#2B2A28'; ctx.fillRect(0, 0, W, H);
+  if (im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, W, im.naturalHeight * (W / im.naturalWidth));
+}
+function caption(lines, y, k) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `800 64px ${SF}`; ctx.textAlign = 'center';
+  lines.forEach((ln, i) => { const w = ctx.measureText(ln).width, yy = y + i * 92; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 26, yy - 66, w + 52, 88, 18); ctx.fill(); ctx.fillStyle = '#111'; ctx.fillText(ln, W / 2, yy); });
+  ctx.restore();
+}
+function spot(im, r, k) {
+  const sh = im.naturalHeight * (W / im.naturalWidth), y0 = r[0] * sh, y1 = r[1] * sh;
+  ctx.fillStyle = `rgba(0,0,0,${.6 * k})`; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(18, y0, W - 36, y1 - y0, 20); ctx.fill('evenodd');
+  ctx.strokeStyle = `rgba(232,121,76,${k})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(18, y0, W - 36, y1 - y0, 20); ctx.stroke();
+}
+function draw() {
+  const sc = SCENES.find((s) => T >= s[0] && T < s[1]);
+  if (sc) {
+    const im = IM[sc[2]]; shot(im);
+    if (sc[4]) spot(im, sc[4], seg(sc[0] + .15, sc[0] + .4));
+    caption(sc[3], sc[4] ? 1180 : 430, 1);
+    if (sc[2] === 'd1') caption(["i've never kept a habit", 'past 2 weeks.'], 1370, 1); // 0秒目から出す
+    return;
+  }
+  // 締め
+  shot(IM.d66); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, 0, W, H);
+  caption(['starting january 1.'], 700, seg(END, END + .3));
+  const k = seg(END + .5, END + .8); if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.font = `700 54px ${SF}`; ctx.textAlign = 'center'; const str = 'search “KATSU habit”', w = ctx.measureText(str).width; ctx.fillStyle = '#E8794C'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 40, 1000, w + 80, 110, 55); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(str, W / 2, 1074); ctx.restore(); }
+}
+const all = Object.values(IM); let n = 0; const go = () => { if (++n < all.length) return; draw(); document.title = 'done'; };
+all.forEach((im) => { if (im.complete) go(); else { im.onload = go; im.onerror = go; } });
+</script>
+</body></html>
