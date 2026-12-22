@@ -1,8 +1,126 @@
 # TikTok の発信(2026-11〜)
 
-*作成: 2026-10-30 / 方針を決め直し: 2026-11-15(本人と相談。手本のアカウントを本人が見て決めた) / 確度: **【暫定】**(投稿の反応で変える。仕様の判断ではないので spec.md には書かない)*
+*作成: 2026-10-30 / 方針を決め直し: 2026-11-15(本人と相談。手本のアカウントを本人が見て決めた) / 今の状態のまとめ: 2026-12-22(§0)/ 確度: **【暫定】**(投稿の反応で変える。仕様の判断ではないので spec.md には書かない)*
 
 **目標(plan §10):** 2週間使い続ける人を30人。友人には頼まず、発信を見た人にダウンロードしてもらう。
+
+---
+
+## 0. 今の状態(2026-12-22。再開するときはここから読む)
+
+**この節が最新。**§1 の「2枚のスライドが中心」と §5 のストック P01〜P08 は、11月の試しの記録で、今は使っていない。くわしい経緯は §5 に日付順で残してある。
+
+### 動画の型(12/11 から:スマホの画面ふう)
+
+- 縦 1080×1920・30fps・10〜11秒。英語。アカウントは `@katsuhabit` 1つ
+- **流れ:** ①0秒目から、大きな字幕で告白の一言(ふわっと出さない)→ ②本物の KATSU の画面で、大事な行をオレンジ(`#E8794C`)の枠で照らし、まわりを暗くする → ③締め「starting january 1.」+「search “KATSU habit”」
+- **字幕:** 白い帯に黒い太字、英語の小文字、感嘆符なし(白い画面の上では黒い帯に白い字)。1コマ目にアプリの名前を出さない
+- **下の約 400px は空ける**(TikTok の説明文と重なる)。隠れる範囲の全体は §3
+- 本物の画面はシミュレーターで撮る。ロック画面とメモアプリふうの画面は、描いたもの
+- 12/22 に、見た目が似てきたので形を増やすと決めた(本人判断)。**日記の形 / 前と今の比べ / 文字だけの告白 / 日本語の動画**の4つ。上の3つは元のファイルができている(下の「在庫」)
+
+### 作り方の手順
+
+1. **画面を撮る。**`bash tools/sim/build.sh` で撮影用の版を入れ、状態を選んで起動して撮る(状態の名前は `docs/HANDOFF.md`「撮影用の状態と画面」)。起動から25秒ほど待つ
+
+   ```sh
+   xcrun simctl status_bar <UDID> override --time 6:31 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+   xcrun simctl launch <UDID> com.kisshi.gradhabit -katsuDevSeed milestone-7 -AppleLanguages "(en)" -AppleLocale en_US
+   xcrun simctl io <UDID> screenshot tools/video/anim/real-day7.png
+   xcrun simctl openurl <UDID> app:///katsu       # Your KATSU。Routines は app:///routines。タップせずに開ける
+   xcrun simctl status_bar <UDID> clear           # 終わったら戻す
+   ```
+
+2. **HTML を書く。**`tools/video/anim/real-*.html` のどれかを写して、場面・字幕・照らす範囲を変える。`?t=秒` の1コマを描く作り。⚠ 関数の名前に `top` を使わない(ブラウザの名前とぶつかって真っ黒になる)
+3. **数コマだけ描いて確かめる。**0秒目に一言が見えているか、字幕が画面の文字に重なっていないか
+
+   ```sh
+   bash tools/video/anim/preview.sh tools/video/anim/real-diary.html /tmp/sheet.jpg 0 2.5 4.5 7 8.8 10.8
+   ```
+
+4. **全部のコマを描く**(2本同時で15分ほど)。終わったら小さくしてデスクトップに置く
+
+   ```sh
+   bash tools/video/anim/render.sh tools/video/anim/real-diary.html 11 ~/katsu-video/out3/real-diary.mp4
+   ffmpeg -y -i ~/katsu-video/out3/real-diary.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart ~/Desktop/katsu-tiktok-diary.mp4
+   ```
+
+5. **本人に見てもらう。**
+6. **TikTok Studio(パソコン)から出す。**説明文は短い一言 + `#newyearsresolution #habits #habittracker #iosapp`。曲は「無制限」タブ(宣伝に使える曲)のテンポの速いもの。**予約せず、その場で出す。**内容のチェックが途中でも「今すぐ投稿」で出せる。AI 生成のラベルは付けない(生成 AI の画像・映像を使っていないため)
+7. **この文書に記録する。**出した日・説明文・曲、翌日以降に数字
+
+### 投稿ごとの数字
+
+「見た日」の時点の数字。**完走**=最後まで見た割合。フォローはどの投稿も 0。—は記録なし。
+
+| 出した日 | 最初の一言 / 内容 | 形 | 視聴 | いいね | コメント | 平均 | 完走 | 見た日 |
+|---|---|---|---|---|---|---|---|---|
+| 11/16〜17 | 写真2枚の投稿 5件 | 写真 | 0〜1 | 0〜1 | 0 | — | — | 11/24 |
+| 11/19 | written on a good day | 写真を動画に(6秒) | 88 | 6 | 0 | — | 47% | 11/24 |
+| 11/19 | day 1 → day 66 | アニメ(18秒) | 89 | 11 | 1 | 13.5秒 | 17% | 12/05 |
+| 11/22 | **POV: you skipped ONE day** | アニメ(12秒) | **173** | **40** | 2 | 9.4秒 | 26% | 12/06 |
+| 11/24 | most habit apps vs KATSU | アニメ・予約(11.5秒) | 22 | 2 | 0 | 6.8秒 | 11% | 12/06 |
+| 11/25 | 1日サボった(手描き・印刷風) | アニメ・予約(12秒) | 15 | 3 | 0 | 7.6秒 | 17% | 12/06 |
+| 11/26 | 同上(ドット絵) | アニメ・予約 | 24 | 7 | 0 | 13.0秒 | 25% | 12/06 |
+| 11/27 | 同上(フラット) | アニメ・予約 | 5 | 7 | 0 | — | — | 12/09 |
+| 11/28 | 同上(切り絵) | アニメ・予約 | 20 | 1 | 0 | — | — | 12/09 |
+| 11/29 | 同上(マンガ) | アニメ・予約 | 11 | 4 | 0 | — | — | 12/09 |
+| 12/05 | my habit app told me to delete it. | アニメ(14秒) | 40 | 4 | 0 | 9.7秒 | 29% | 12/09 |
+| 12/06 | past me texted me at 6:31 am. | アニメ(12.5秒) | 43 | 1 | 0 | 7.9秒 | 22% | 12/10 |
+| 12/08 | my resolutions usually end on day 12. | アニメ(13秒) | 49 | 1 | 0 | — | — | 12/11 |
+| 12/09 | my new year's plan has 14 habits. | アニメ(12.5秒) | 42 | 2 | 1 | 5.9秒 | 14% | 12/11 |
+| 12/11 | my habit app won't text me. | アニメ(12.5秒) | 57 | 2 | 0 | 8.9秒 | 14.4% | 12/14 |
+| 12/11 | the only notification i don't swipe away. | 画面ふう(10.5秒) | 29 | 2 | 0 | 45.0秒 | 26% | 12/22 |
+| 12/13 | **i skipped a day. this is what my app said.** | 画面ふう(10.5秒) | **170** | 8 | 2(1件は自分の返信) | 9.6秒 | **35.6%** | 12/22 |
+| 12/14 | last year i tried 14 new habits. | 画面ふう(10.5秒) | 29 | 3 | 0 | 17.6秒 | 30.4% | 12/22 |
+| 12/17 | my habit app made me write my own reminder. | 画面ふう(10.5秒) | 35 | 3 | 0 | 8.4秒 | 29.6% | 12/22 |
+| 12/22 | my habit app said i can delete it now. | 画面ふう(10.5秒) | 出したばかり | | | | | |
+
+平均と完走は、視聴数より前の日に見た数字のものがある(§5 の本文に日付)。
+
+**App Store(11/16〜12/15 の30日):** 初回ダウンロード 13、表示 1,490、ページの閲覧 62。
+
+### 分かったこと
+
+どれも本数と視聴数が少ないので、**傾向まで**。
+
+- **100回を超えたのは2本だけで、どちらも「1日サボった」話。**さぼった・挫折したという告白から始めるのが、いまの一番の手がかり。ただし、同じ話でも予約で出した絵柄の比べ5本は5〜24回だった
+- **画面ふうは、最後まで見られる。**完走は 26〜36% で、12月のアニメ(14〜29%)より高め
+- **届く数は、画面ふうでもふだん 30 前後。**伸びるかどうかは、最初の一言しだいに見える
+- **予約で出した6本は、どれも 5〜24 回。**その場で出したほうが届いている(似た話が続いたせいもありうる)
+- **続けて出すと取り合いになるようだ。**12/11 は同じ日に2本、12/14 は前の投稿がまだ伸びている翌日に出して、あとの投稿がどちらも 29 回。間は 2〜3日空ける
+- 1コマ目にアプリの名前を出すと、広告に見えてすぐ離れられる(11/24)
+- 見た人は日本が多い(11/22 の投稿で 85.5%)。英語の動画でも変わらなかった
+- **TikTok からダウンロードにつながったかは、分からない。**「search “KATSU habit”」で来た人は、ASC では検索に混ざる
+
+### 在庫と作りかけ
+
+元のファイルは全部 `tools/video/anim/`。**まだ投稿していないもの:**
+
+| 動画 | 元のファイル | 状態 |
+|---|---|---|
+| 日記の形「i've never kept a habit past 2 weeks.」(11秒。Day 1 → 7 → 22 で1回休み → 33 → 50 → 66) | `real-diary.html` | 完成。`~/Desktop/katsu-tiktok-diary.mp4`。本人の確認はまだ。⚠ 字幕は「day 22」だが、画面には「Day 23 / 66」と「Notifications are off」が見えている |
+| 前と今の比べ「i used to start 14 habits at once.」(10秒。上がメモの14個、下が本物の Routines の 3 / 3) | `real-split.html` | 完成。`~/Desktop/katsu-tiktok-split.mp4`。本人の確認はまだ |
+| 文字だけの告白「every january i write a list.」(11秒。黒地に白い字、最後だけ本物の画面) | `real-text.html` | 完成。`~/Desktop/katsu-tiktok-text.mp4`。本人の確認はまだ |
+| 日本語の動画 | なし | まだ作っていない。英語のアカウントで出すか、分けるかが決まっていない |
+| 「i missed one day.」のアニメ | `missed-riso.html` | 完成しているが使わない(12/13 の画面ふうに作り直した) |
+
+説明文と曲は、まだどれも決めていない。
+
+**完成した動画の置き場所(どれもリポジトリの外):**
+
+- `~/katsu-video/out3/` ── 描き出したままの原本
+- `~/Desktop/katsu-tiktok-*.mp4` ── 小さくした投稿用
+- worktree の中の `tmp-post/` ── TikTok Studio に渡すための写し。**コミットしない**
+- 11/16〜19 の写真とチャットの試作は `~/katsu-video/` の `mock/`・`out/`・`out2/`(元の HTML もここだけ)
+
+### 次の予定と、決めること
+
+- 12/22 の投稿の数字を見る(出してから24時間以降)
+- **12/30〜1/5 は毎日1本**出したい(新年の目標を立てる人が多い週)。それまでは 2〜3日おき。7本ほど要るが、在庫は3本
+- 次の一言の案: `i quit every resolution by february.` / `i skipped the gym for 3 days.`
+
+本人が決めること: ①日本語の動画をどのアカウントで出すか ②ダウンロードにつながったか測れないまま続けるか ③フォロー 0 への手当て(プロフィール・続きもの)④やめる区切り(前の区切り「画面ふうを5本出して、どれも100に届かなければ止める」は、12/13 の170で超えた)⑤動画の「私」の設定をそろえるか(day 23 の動画と、卒業済みの動画がある)
 
 ---
 
@@ -199,6 +317,66 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 | 11/29(日) | マンガ | `rest-manga.html` |
 
 **途中経過(2026-11-27):** 手描き・印刷風(11/25)は視聴15・いいね3(20%)・平均7.6秒/12秒・最後まで17%。ドット絵(11/26)は視聴17・いいね6(35%)・平均13.0秒(見返しあり)・最後まで25%。**反応の質はドット絵が上**(人数が少ないので傾向まで)。**どちらも届いた人が ep. 2(140)の1割ほど。**予約で出した ep. 3 も22。考えられるのは ①予約投稿は最初に勧められにくい ②同じ話を絵柄だけ変えて毎日出しているので「似た投稿」と見られている。テストのあと、勝った絵柄の新しい話を**予約せずにその場で出して**確かめる
+
+**A/B の結果(2026-12-05 時点):** 手描き・印刷風 15・いいね3 / ドット絵 24・7 / フラット 5・7 / 切り絵 20・1 / マンガ 11・4。**5本とも届いた人が5〜24人で、絵柄の勝ち負けは決められない。**予約で出したもの(ep. 3 と A/B の5本)は全部20人前後、その場で出したもの(ep. 1・ep. 2・good day)は90〜170人。ep. 2 はその後も伸びて169・いいね40
+
+**新しい話をその場で出した(2026-12-05 13時台):** 「POV: my habit app told me to delete it.」(手描き・印刷風、`tools/video/anim/grad-riso.html`、14秒、曲「Happy and Joyful」)。説明文 `day 66. it actually said this.`。予約しない・ep. 2 と違う話なので、届く数が戻れば「予約が原因」と分かる。内容のチェックが10分たっても終わらず、確認中のまま投稿した
+
+**結果(12/06、1日後):** 視聴38・いいね4・平均9.7秒/14秒・**最後まで29%(これまでで一番)**・フォロー0。予約の A/B(5〜24)よりは届いたが、ep. 2(1日で約120、のち173)には戻らない。**予約だけが原因ではなさそう。**11/24 から似た投稿を毎日続けたので、新しい投稿の勧められ方がまだ戻っていない可能性。次は、新しい話を手描き・印刷風で、その場で、2〜3日おきに出す。同じ話の繰り返しはしない
+
+**12/06 その場で投稿:「POV: past me texted me at 6:31 am.」**(手描き・印刷風、12.5秒、`tools/video/anim/note-riso.html`)。自分で書いた言葉が自分で決めた時刻に届く、という芯を見せる話。説明文 `i wrote this to myself last night. #habits #habittracker #morningroutine #iosapp`、曲は無制限の「Sunrise」。前の動画から1日しか空けていないので、2本の届き方を比べるときは注意
+
+**結果(12/08):** 「day 66」(12/05)は 2〜3日で視聴40(1日目38からほぼ伸びず)。「past me texted me」(12/06)は2日で視聴43・いいね1・平均7.9秒/12.5秒・最後まで22%・フォロー0。**どちらも40前後で止まった。**話や絵を変えても届く数が同じなので、いまの上限は中身よりアカウント側(フォロワーが少なく、最初に見せてもらえる人数が40前後)と見る。ep. 2 の173は例外だった可能性が高い
+
+**12/08 その場で投稿:「my resolutions usually end on day 12.」**(手描き・印刷風、13秒、`tools/video/anim/day12-riso.html`)。新年の抱負が12日目で止まりかけた日に、自分の言葉(「Walk 10 minutes / Not the whole plan. Shoes, door, 10 min.」)が届いて歩きに出る → day 13 →「66 days, starting january 1.」。年始の App 内イベントと新年のカスタムページにつなげる話。説明文 `day 12 is where mine usually end. #newyearsresolution #habits #habittracker #iosapp`、曲は無制限の「Future」。内容のチェックが確認中のまま投稿した
+
+**12/09 用意:「my new year's plan has 14 habits.」**(手描き・印刷風、12.5秒、`tools/video/anim/three-riso.html`)。14項目のリストを3つ(water / walk 10 min / read 1 page)まで消す → 夜22:00に「Read 1 page / One page counts. Then sleep.」→「3 habits. 66 days. starting january 1.」。ルーティンは3件まで、を話にした。説明文 `14 habits was the problem. #newyearsresolution #habits #habittracker #iosapp`。12/09 夜に Claude がその場で投稿した(曲は無制限の「Quick Slice」)
+
+**12/10 時点:** 「day 12」(12/08)視聴47・いいね1。「14 habits」(12/09)視聴41・いいね2・コメント1。新年の話にしても約40で同じ。次の「i missed one day.」(`tools/video/anim/missed-riso.html`、デスクトップの `katsu-tiktok-missed.mp4`)は 12/12 ごろに出す
+
+**12/11 その場で投稿:「my habit app won't text me.」**(手描き・印刷風、12.5秒、`tools/video/anim/words-riso.html`)。言葉が0件なら通知を送らない、を話にした。「14 habits」は最初の1秒で離れられたので、**0秒目から大きな字で出来事を言い切る**作りにした(字をポップさせない)。説明文 `it only says what i wrote. #newyearsresolution #habits #habittracker #iosapp`、曲は無制限の「Keys to the City」。見どころは平均の視聴時間と最後まで見た割合が「14 habits」(5.9秒・14%)より上がるか
+
+**12/11 用意:スマホの画面ふう「the only notification i don't swipe away.」**(10.5秒、`tools/video/anim/real-lock.html`)。本人の「スクロールしていて止まらない。一瞬で面白くなさそうと思う」を受けて、アニメの広告っぽさをやめる試し。ロック画面は描いたもの(シミュレーターでは通知の許可が押せず、ホーム画面にほかのアプリが映る)、アプリの画面は本物(撮影用の状態 progress・英語・状態バー 6:31)。字幕は TikTok でよく見る白い帯。デスクトップの `katsu-tiktok-lock.mp4`。→ **12/11 夜に、本人の判断で同じ日に投稿した**(字幕を TikTok の下の表示と重ならない位置に上げた版)。説明文 `day 23 and i still read every one of these. #newyearsresolution #habits #habittracker #iosapp`、曲は本人が「無制限」から選んだ「Imminent Work」(DJ BAI)。AI 生成のラベルは付けない(生成 AI の画像・映像は使っておらず、実在しない人や出来事を見せていないため。本人と確認)。同じ日のアニメ(won't text me)と比べる
+
+**12/13 の数字(投稿から約2日)**
+
+| | アニメ「won't text me」(12/11 18:54) | スマホの画面ふう(12/11 21:32) |
+|---|---|---|
+| 視聴数 | 54 | 29 |
+| 平均視聴時間 | 8.9秒 | 45.0秒(何周も見られている) |
+| 最後まで見た | 14.4% | 26% |
+| 多くが離れた時点 | 0:01 | 0:06 |
+| 総再生時間 | 16分 | 55分 |
+| フォロー | 0 | 0 |
+
+届いた数は同じ日の2本目で少ない。ただ、見られ方はスマホの画面ふうがはっきり上(最初の1秒で離れない、最後まで見る人が倍近く、総再生時間が3倍)。**次もスマホの画面ふうで作り、1日1本に戻して届く数を比べる**
+
+**12/13 その場で投稿:スマホの画面ふう2本目「i skipped a day. this is what my app said.」**(10.5秒、`tools/video/anim/real-rest.html`)。休んだ次の朝(水曜 12/9)も、責める通知ではなく自分の言葉が届くだけ → 本物の画面で「Rest days 1 of 2」「Day 23 / 66」を照らす。アニメ版「i missed one day.」(`missed-riso.html`)の代わり。説明文 `missed a day. it didn't end anything. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Digital Horizon」(Blinking Frog Blast。本人の希望でアップテンポ)。AI 生成のラベルは付けない。前の投稿から2日空けた
+
+→ **12/14 の数字(投稿から約1日):初めて天井を超えた。**視聴 137(今までは 40〜50)、いいね 8(5.8%)、コメント 1、最後まで見た 35.6%(今までで最高)、平均 9.6秒、多くが離れたのは 0:06、おすすめから 99.6%、フォロー 0。スマホの画面ふう・1日1本・アップテンポの曲・「休んでも終わらない」の話
+
+**12/14 用意(12/17 ごろ投稿):スマホの画面ふう4本目「last year i tried 14 new habits.」**(10.5秒、`tools/video/anim/real-three.html`)。メモアプリふうの14個の抱負(描いたもの、白地なので字幕は黒い帯)→「lasted 9 days.」→ 本物の Routines の画面(`real-routines.png`、`app:///routines`)で「3 / 3」と「Three is the limit」を照らす。デスクトップの `katsu-tiktok-three.mp4`。説明文の案 `3 is enough. 14 was a wish list. #newyearsresolution #habits #habittracker #iosapp`
+→ **本人の判断で 12/14 に前倒しして投稿した**(「i skipped a day.」が広がっている途中で、取り合いになるかもしれないのは承知のうえ)。曲は「無制限」の「Far-flung Gossip」(DJ BAI、アップテンポ)。内容チェック中だったので「今すぐ投稿」で出した。AI 生成のラベルは付けない
+
+**12/17 の数字**:14 habits(12/14 20:05)は視聴 28・いいね 3(10.7%)・最後まで見た 30.4%・平均 17.6秒・フォロー 0。見た人の反応は良いが広がらなかった(前日の i skipped a day. がまだ伸びている最中に出したのが効いたかもしれない)。i skipped a day. は視聴 170・いいね 8・コメント 1(Teddy Baba さん「世界観最高です!」、本人の指示で「ありがとうございます!」と返信。Studio のコメント一覧には出ず、動画のページにだけ出ていた)
+
+**12/17 その場で投稿:write my own reminder**(`real-words.html`)。説明文 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`、曲は「無制限」の「Tailgate Riff」(Johnny Pipes、アップテンポ)。AI 生成のラベルは付けない。前の投稿から3日空けた
+
+**12/17 用意(12/19〜20 ごろ投稿):スマホの画面ふう6本目「my habit app said i can delete it now.」**(10.5秒、`tools/video/anim/real-grad.html`)。本物の卒業画面だけ(`real-grad.png`、撮影用の状態 graduation)。「66 days. All done.」→「You can stop here or keep going… Delete it whenever you like.」を照らす。i skipped a day. と同じ「意外な告白」で始める。デスクトップの `katsu-tiktok-grad.mp4`。注意:この動画の「私」は卒業済み(10/12〜12/16)で、前の動画の「day 23」と細かくは合わない
+
+**12/17 ASC(11/16〜12/15 の30日。ASC はこの日までしか出ない)**:初回ダウンロード 13(前の30日の約4倍)、インプレッション 1,490(約31倍)、プロダクトページ閲覧 62(約9倍)、表示→閲覧 4.2%、閲覧→ダウンロード 約21%。閲覧の出どころは日次平均で「App Store の検索」1、参照元アプリ・ウェブは「-」(出ていない)。i skipped a day.(12/13)の後の 12/13〜15 も閲覧は1日1件ほどで山は無い → **TikTok からの流入はまだ数字に出ていない**。動画の最後の「search “KATSU habit”」で来た人は「検索」に入るので区別できない
+
+**12/22 の数字**:write my own reminder(12/17)は5日で視聴 35・いいね 3・最後まで見た 29.6%・平均 8.4秒・フォロー 0。スマホの画面ふう4本のうち100を超えたのは i skipped a day.(170)だけ。最後まで見る割合はどれも3割前後で良いが、届く数は最初の一言しだい
+
+**12/22 その場で投稿:卒業の動画**(`real-grad.html`)。説明文 `an app that's fine with you leaving. #newyearsresolution #habits #habittracker #iosapp`、曲は i skipped a day. と同じ「Digital Horizon」(曲をそろえて最初の一言の違いだけを比べる)。内容チェック中だったので「今すぐ投稿」で出した。AI 生成のラベルは付けない
+
+**12/22 動画の型を広げる(本人判断:4つとも試す)。用意した3本(年末年始用):**
+- 日記の形「i've never kept a habit past 2 weeks.」(11秒、`real-diary.html`)。本物の画面を Day 1 → 7 → 22(休み 1 of 2)→ 33 → 50 → 66 と切り替える(撮影用の状態 milestone-1/7/33/50・progress・graduation)。デスクトップの `katsu-tiktok-diary.mp4`
+- 前と今の比べ「i used to start 14 habits at once.」(10秒、`real-split.html`)。上:メモの14個が線で消える(描いたもの)/下:本物の Routines(3 / 3)。「去年・今年」は使わず before / now(12月の今、「1月1日から始める」と合わなくなるため)。`katsu-tiktok-split.mp4`
+- 文字だけの告白「every january i write a list.」(11秒、`real-text.html`)。黒地に白い字で1行ずつ → 最後に本物の Your KATSU で自分の言葉を照らす。`katsu-tiktok-text.mp4`
+- 日本語の字幕の動画はまだ。英語のアカウントで出すか分けるかが決まっていない
+
+**12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
 

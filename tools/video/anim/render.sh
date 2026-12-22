@@ -13,7 +13,7 @@ set -eu
 HTML=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); SECS=$2; OUT=$3; JOBS=${4:-8}
 DIR=$(dirname "$HTML"); FRAMES=$(mktemp -d); N=$(python3 -c "print(int(round($SECS*30)))")
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 [ -f "$DIR/icon.png" ] || cp "$ROOT/app/assets/images/icon.png" "$DIR/icon.png"
 export HTML FRAMES C
 # ⚠ macOS の xargs は -I {} だと命令の長さが足りなくなる。コマ番号は引数 $1 で渡す

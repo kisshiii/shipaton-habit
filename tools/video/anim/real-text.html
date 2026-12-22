@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * TikTok「every january i write a list.」文字だけの告白(11秒)。?t=秒 の1コマを描く。2026-12-22 作成。
+ * 黒地に白い字で1行ずつ足していき、最後だけ本物の Your KATSU の画面(real-katsu.png)で自分の言葉を照らす。
+ */
+const W = 1080, H = 1920, T = +(new URLSearchParams(location.search).get('t') || 0);
+const ctx = document.getElementById('c').getContext('2d');
+const SF = '-apple-system, "SF Pro Display", "Helvetica Neue", sans-serif';
+const seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+const shot = new Image(); shot.src = 'real-katsu.png';
+// [出る時刻, 行, 色]
+const LINES = [
+  [0, 'every january', '#fff'], [0, 'i write a list.', '#fff'],
+  [1.5, 'every february', '#fff'], [1.5, 'i forget it.', '#fff'],
+  [3.3, 'this time:', '#8e8e93'], [3.3, '3 habits.', '#E8794C'],
+  [4.8, 'and a reminder', '#E8794C'], [4.8, 'i wrote myself.', '#E8794C'],
+];
+const APP = 6.4, END = 8.8;
+
+function caption(lines, y, k) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `800 64px ${SF}`; ctx.textAlign = 'center';
+  lines.forEach((ln, i) => { const w = ctx.measureText(ln).width, yy = y + i * 92; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 26, yy - 66, w + 52, 88, 18); ctx.fill(); ctx.fillStyle = '#111'; ctx.fillText(ln, W / 2, yy); });
+  ctx.restore();
+}
+function app() { ctx.fillStyle = '#2B2A28'; ctx.fillRect(0, 0, W, H); if (shot.complete && shot.naturalWidth) ctx.drawImage(shot, 0, 0, W, shot.naturalHeight * (W / shot.naturalWidth)); }
+function draw() {
+  if (T < APP) {
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    ctx.font = `800 88px ${SF}`; ctx.textAlign = 'left';
+    let y = 360, last = -1;
+    LINES.forEach(([t0, s, col]) => {
+      if (t0 !== last && last >= 0) y += 70; last = t0;
+      const k = t0 === 0 ? 1 : seg(t0, t0 + .25); if (k > 0) { ctx.globalAlpha = k; ctx.fillStyle = col; ctx.fillText(s, 90, y + (1 - k) * 20); ctx.globalAlpha = 1; }
+      y += 110;
+    });
+    return;
+  }
+  if (T < END) {
+    app();
+    const sh = shot.naturalHeight * (W / shot.naturalWidth), y0 = .268 * sh, y1 = .352 * sh, k = seg(APP + .2, APP + .5);
+    ctx.fillStyle = `rgba(0,0,0,${.6 * k})`; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(18, y0, W - 36, y1 - y0, 20); ctx.fill('evenodd');
+    ctx.strokeStyle = `rgba(232,121,76,${k})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(18, y0, W - 36, y1 - y0, 20); ctx.stroke();
+    caption(['it arrives at 6:30 am.'], 1150, seg(APP + .5, APP + .8));
+    return;
+  }
+  app(); ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.fillRect(0, 0, W, H);
+  caption(['starting january 1.'], 760, seg(END, END + .3));
+  const k = seg(END + .5, END + .8); if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.font = `700 54px ${SF}`; ctx.textAlign = 'center'; const str = 'search “KATSU habit”', w = ctx.measureText(str).width; ctx.fillStyle = '#E8794C'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 40, 1000, w + 80, 110, 55); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(str, W / 2, 1074); ctx.restore(); }
+}
+if (shot.complete) { draw(); document.title = 'done'; } else { shot.onload = shot.onerror = () => { draw(); document.title = 'done'; }; }
+</script>
+</body></html>
