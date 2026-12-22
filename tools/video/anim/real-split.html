@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/*
+ * TikTok「i used to start 14 habits at once.」前と今の比べ(10秒)。?t=秒 の1コマを描く。2026-12-22 作成。
+ * 上半分:メモアプリふうの14個の目標(描いたもの)が1つずつ線で消える。下半分:本物の Routines の画面(real-routines.png、3 / 3)。
+ * 「去年・今年」は使わない(12月の今、「1月1日から始める」と話が合わなくなるため)。
+ */
+const W = 1080, H = 1920, HALF = 960, T = +(new URLSearchParams(location.search).get('t') || 0);
+const ctx = document.getElementById('c').getContext('2d');
+const SF = '-apple-system, "SF Pro Display", "Helvetica Neue", sans-serif';
+const seg = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+const shot = new Image(); shot.src = 'real-routines.png';
+const HABITS = ['Wake up at 5am', 'Run every morning', 'Gym 5x a week', 'Read 30 pages a day', 'No sugar', 'Learn Spanish', 'Meditate 20 min', 'Journal every night', 'Drink 3L of water', 'No phone in bed', 'Cold showers', 'Cook every day', 'Save $500 a month', 'Sleep by 11pm'];
+const END = 7.0;
+
+function caption(lines, y, k, dark) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.font = `800 60px ${SF}`; ctx.textAlign = 'center';
+  lines.forEach((ln, i) => { const w = ctx.measureText(ln).width, yy = y + i * 86; ctx.fillStyle = dark ? '#111' : '#fff'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 24, yy - 62, w + 48, 82, 16); ctx.fill(); ctx.fillStyle = dark ? '#fff' : '#111'; ctx.fillText(ln, W / 2, yy); });
+  ctx.restore();
+}
+function drawTop() {
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, HALF); ctx.clip();
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, HALF);
+  ctx.fillStyle = '#111'; ctx.font = `800 60px ${SF}`; ctx.textAlign = 'left'; ctx.fillText('New Year', 60, 150);
+  // 2列に並べる
+  const struck = Math.floor(seg(1.4, 4.4) * HABITS.length);
+  HABITS.forEach((h, i) => {
+    const col = i < 7 ? 0 : 1, row = i % 7, x = 60 + col * 500, y = 260 + row * 84;
+    ctx.strokeStyle = '#c7c7cc'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x + 18, y - 13, 17, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = i < struck ? '#b0b0b5' : '#111'; ctx.font = `500 38px ${SF}`; ctx.fillText(h, x + 52, y);
+    if (i < struck) { const w = ctx.measureText(h).width; ctx.strokeStyle = '#8e8e93'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 48, y - 12); ctx.lineTo(x + 56 + w, y - 12); ctx.stroke(); }
+  });
+  ctx.restore();
+}
+function drawBottom() {
+  ctx.save(); ctx.beginPath(); ctx.rect(0, HALF, W, H - HALF); ctx.clip();
+  ctx.fillStyle = '#2B2A28'; ctx.fillRect(0, HALF, W, H - HALF);
+  if (shot.complete && shot.naturalWidth) ctx.drawImage(shot, 0, HALF - 150, W, shot.naturalHeight * (W / shot.naturalWidth));
+  ctx.restore();
+}
+function draw() {
+  if (T < END) {
+    drawTop(); drawBottom();
+    ctx.fillStyle = '#E8794C'; ctx.fillRect(0, HALF - 4, W, 8);
+    caption(['i used to start', '14 habits at once.'], 560, 1 - seg(1.2, 1.4), true); // 0秒目から出す
+    caption(['before: lasted 9 days.'], 600, seg(4.4, 4.7), true);
+    caption(['now: 3 habits. day 23.'], 1225, seg(5.0, 5.3));
+    return;
+  }
+  drawBottom(); drawTop(); ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.fillRect(0, 0, W, H);
+  caption(['starting january 1.'], 760, seg(END, END + .3));
+  const k = seg(END + .5, END + .8); if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.font = `700 54px ${SF}`; ctx.textAlign = 'center'; const str = 'search “KATSU habit”', w = ctx.measureText(str).width; ctx.fillStyle = '#E8794C'; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2 - 40, 1000, w + 80, 110, 55); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(str, W / 2, 1074); ctx.restore(); }
+}
+if (shot.complete) { draw(); document.title = 'done'; } else { shot.onload = shot.onerror = () => { draw(); document.title = 'done'; }; }
+</script>
+</body></html>
