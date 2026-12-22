@@ -248,6 +248,10 @@ bash tools/video/anim/render.sh tools/video/anim/happy.html 18 ~/katsu-video/out
 
 **12/17 ASC(11/16〜12/15 の30日。ASC はこの日までしか出ない)**:初回ダウンロード 13(前の30日の約4倍)、インプレッション 1,490(約31倍)、プロダクトページ閲覧 62(約9倍)、表示→閲覧 4.2%、閲覧→ダウンロード 約21%。閲覧の出どころは日次平均で「App Store の検索」1、参照元アプリ・ウェブは「-」(出ていない)。i skipped a day.(12/13)の後の 12/13〜15 も閲覧は1日1件ほどで山は無い → **TikTok からの流入はまだ数字に出ていない**。動画の最後の「search “KATSU habit”」で来た人は「検索」に入るので区別できない
 
+**12/22 の数字**:write my own reminder(12/17)は5日で視聴 35・いいね 3・最後まで見た 29.6%・平均 8.4秒・フォロー 0。スマホの画面ふう4本のうち100を超えたのは i skipped a day.(170)だけ。最後まで見る割合はどれも3割前後で良いが、届く数は最初の一言しだい
+
+**12/22 その場で投稿:卒業の動画**(`real-grad.html`)。説明文 `an app that's fine with you leaving. #newyearsresolution #habits #habittracker #iosapp`、曲は i skipped a day. と同じ「Digital Horizon」(曲をそろえて最初の一言の違いだけを比べる)。内容チェック中だったので「今すぐ投稿」で出した。AI 生成のラベルは付けない
+
 **12/13 用意(12/15 ごろ投稿):スマホの画面ふう3本目「my habit app made me write my own reminder.」**(10.5秒、`tools/video/anim/real-words.html`)。本物の Your KATSU の画面(`real-katsu.png`。`xcrun simctl openurl <UDID> app:///katsu` でタップせずに開ける)で自分の言葉を照らす → 次の朝(火曜 12/15)にその言葉がロック画面に届く。前の2本と逆の順番。デスクトップの `katsu-tiktok-reminder.mp4`。説明文の案 `past me is stricter than any app. #newyearsresolution #habits #habittracker #iosapp`
 
 見る数字は、出してから24時間の **0:01 で離れた割合・最後まで見た割合・いいね÷視聴**。1本100回前後で差がぶれるので、最後に上位2本を順番を入れ替えてもう一度出して決める。5本同時に出さないのは、最初に見せる少人数の取り合いと、似た投稿の繰り返しに見られるのを避けるため。絵柄が決まったら、その絵柄で ep. 1 の話(自分の言葉が届いて66日で卒業)を作り直す
